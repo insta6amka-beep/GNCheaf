@@ -1,0 +1,31 @@
+name: build
+on: [push, workflow_dispatch]
+
+jobs:
+  build:
+    runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        arch: [x64, Win32]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Get ImGui
+        run: git clone --depth 1 --branch v1.91.0 https://github.com/ocornut/imgui vendor/imgui
+
+      - name: Get MinHook
+        run: git clone --depth 1 https://github.com/TsudaKageyu/minhook vendor/minhook
+
+      - name: Configure
+        run: cmake -B build -A ${{ matrix.arch }} -DCMAKE_BUILD_TYPE=Release
+
+      - name: Build
+        run: cmake --build build --config Release
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: GmCheat-${{ matrix.arch }}
+          path: |
+            build/Release/GmCheat.dll
+            gmcheat.lua
