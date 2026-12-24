@@ -18,7 +18,6 @@ add_library(GmCheat SHARED
 	${MH}/src/hook.c
 	${MH}/src/trampoline.c
 	${MH}/src/buffer.c
-	${MH}/src/table.c
 	${MH}/src/hde/hde32.c
 	${MH}/src/hde/hde64.c
 )
@@ -31,6 +30,7 @@ target_include_directories(GmCheat PRIVATE
 )
 
 target_compile_definitions(GmCheat PRIVATE
+	MH_STATIC
 	MINHOOK_STATIC
 	IMGUI_DEFINE_MATH_OPERATORS
 	IMGUI_IMPL_WIN32_DISABLE_GAMEPAD
